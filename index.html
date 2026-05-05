@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Megane - Administration</title>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Mono:wght@500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+    <button class="toggle-sidebar" id="toggleSidebar">
+        <i class="fas fa-bars"></i>
+    </button>
+
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-header-top">
+            <div class="sidebar-logo">
+                <i class="fas fa-chart-line"></i>
+                <span>INVEST BY MEGANE</span>
+            </div>
+        </div>
+        <div class="sidebar-nav">
+            <button class="nav-btn active" data-view="projects">
+                <i class="fas fa-folder-open"></i> Projets
+            </button>
+            <button class="nav-btn" data-view="messages">
+                <i class="fas fa-envelope"></i> Messages
+            </button>
+            <button class="nav-btn" data-view="assistance">
+                <i class="fas fa-headset"></i> Assistance
+            </button>
+            <button class="nav-btn" data-view="payouts">
+                <i class="fas fa-money-bill-wave"></i> Paiements
+            </button>
+        </div>
+        <div class="sidebar-footer">
+            <div class="search-wrapper">
+                <i class="fas fa-search search-icon"></i>
+                <input type="text" class="search-global" id="globalSearch" placeholder="Rechercher...">
+            </div>
+        </div>
+    </div>
+
+    <div class="main-content" id="mainContent">
+        <div class="view-transition" id="viewContainer"></div>
+    </div>
+</div>
+
+<!-- Modals génériques -->
+<div id="genericModal" class="modal">
+    <div class="modal-content">
+        <h3 id="modalTitle"></h3>
+        <div id="modalInfo" class="modal-info"></div>
+        <input type="text" id="modalInput" placeholder="">
+        <div class="modal-buttons">
+            <button id="modalCancel"><i class="fas fa-times"></i> Annuler</button>
+            <button id="modalConfirm"><i class="fas fa-check"></i> OK</button>
+        </div>
+    </div>
+</div>
+
+<!-- Overlay pour détails d'une demande de retrait -->
+<div id="payoutDetailModal" class="modal">
+    <div class="modal-content" style="max-width: 480px;">
+        <h3><i class="fas fa-receipt"></i> Détail du retrait</h3>
+        <div id="payoutDetailContent"></div>
+        <div class="modal-buttons">
+            <button id="closePayoutDetailBtn"><i class="fas fa-times"></i> Fermer</button>
+        </div>
+    </div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/12.12.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/12.12.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/12.12.1/firebase-database-compat.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jsrsasign/10.9.0/jsrsasign-all-min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
