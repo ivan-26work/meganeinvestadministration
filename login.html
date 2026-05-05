@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Megane - Connexion Admin</title>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: #e0e5ec;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+        }
+
+        .admin-container {
+            max-width: 1400px;
+            width: 100%;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 24px;
+            height: calc(100vh - 48px);
+            min-height: 600px;
+        }
+
+        .cadre {
+            background: #e0e5ec;
+            border-radius: 32px;
+            box-shadow: 12px 12px 24px #a3b1c6, -12px -12px 24px #ffffff;
+            overflow-y: auto;
+            padding: 28px 24px;
+            flex: 1;
+            min-width: 280px;
+        }
+
+        .consignes-cadre {
+            flex: 1.2;
+        }
+
+        .login-cadre {
+            flex: 0.9;
+        }
+
+        .cadre::-webkit-scrollbar {
+            width: 8px;
+        }
+        .cadre::-webkit-scrollbar-track {
+            background: #e0e5ec;
+            border-radius: 10px;
+        }
+        .cadre::-webkit-scrollbar-thumb {
+            background: #a3b1c6;
+            border-radius: 10px;
+        }
+
+        .consignes-cadre h2 {
+            color: #0ea5e9;
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+            border-left: 5px solid #0ea5e9;
+            padding-left: 16px;
+        }
+        .consignes-cadre h3 {
+            color: #1e293b;
+            margin: 20px 0 12px 0;
+            font-size: 1.3rem;
+        }
+        .consignes-cadre p, .consignes-cadre li {
+            color: #2c3e66;
+            line-height: 1.5;
+            margin-bottom: 8px;
+        }
+        .consignes-cadre ul {
+            padding-left: 24px;
+            margin-bottom: 16px;
+        }
+        .consignes-cadre .highlight {
+            background: #e0f2fe;
+            padding: 12px;
+            border-radius: 20px;
+            margin: 16px 0;
+            border-left: 4px solid #0ea5e9;
+        }
+
+        .login-cadre h2 {
+            color: #0ea5e9;
+            text-align: center;
+            margin-bottom: 28px;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            font-weight: 600;
+            color: #2c3e66;
+            margin-bottom: 8px;
+        }
+        input {
+            width: 100%;
+            padding: 14px 16px;
+            border: none;
+            border-radius: 28px;
+            background: #e0e5ec;
+            box-shadow: inset 4px 4px 8px #a3b1c6, inset -4px -4px 8px #ffffff;
+            font-size: 1rem;
+            outline: none;
+            font-family: 'DM Sans', sans-serif;
+        }
+        input:focus {
+            box-shadow: inset 5px 5px 10px #9aafc4, inset -5px -5px 10px #ffffff;
+        }
+        .btn-login {
+            width: 100%;
+            padding: 14px;
+            background: #e0e5ec;
+            border: none;
+            border-radius: 40px;
+            font-weight: 700;
+            font-size: 1rem;
+            color: #0ea5e9;
+            cursor: pointer;
+            box-shadow: 6px 6px 12px #a3b1c6, -6px -6px 12px #ffffff;
+            transition: 0.1s;
+            margin-top: 12px;
+        }
+        .btn-login:active {
+            box-shadow: inset 4px 4px 8px #a3b1c6, inset -4px -4px 8px #ffffff;
+            transform: scale(0.98);
+        }
+        .btn-login:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+        .alert {
+            margin-top: 16px;
+            padding: 12px;
+            border-radius: 24px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            text-align: center;
+            display: none;
+        }
+        .alert.error {
+            background: #fee2e2;
+            color: #b91c1c;
+            display: block;
+        }
+        .alert.success {
+            background: #d1fae5;
+            color: #065f46;
+            display: block;
+        }
+        .spinner {
+            display: inline-block;
+            width: 18px;
+            height: 18px;
+            border: 2px solid rgba(14,165,233,0.3);
+            border-top-color: #0ea5e9;
+            border-radius: 50%;
+            animation: spin 0.6s linear infinite;
+            vertical-align: middle;
+            margin-left: 8px;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        @media (max-width: 768px) {
+            body { padding: 16px; }
+            .admin-container { flex-direction: column; height: auto; }
+            .cadre { height: auto; max-height: 60vh; }
+        }
+    </style>
+</head>
+<body>
+<div class="admin-container">
+    <!-- Partie gauche : Consignes -->
+    <div class="cadre consignes-cadre">
+        <h2>📋 Administration Megane</h2>
+        <div class="highlight">
+            🔐 <strong>Accès réservé</strong> – Connectez-vous avec votre compte administrateur.
+        </div>
+        <h3>📌 Règles de gestion</h3>
+        <ul>
+            <li>✔️ Un projet soumis doit être examiné sous 48h.</li>
+            <li>💰 Définissez une récompense (CFA) et un mot de passe de test.</li>
+            <li>🔗 Fournissez un lien de test avant de passer le statut à "Prêt test".</li>
+            <li>⭐ Validez ou refusez les avis utilisateurs avec attention.</li>
+            <li>💸 Le paiement déclenche un message de clôture obligatoire.</li>
+        </ul>
+        <h3>🚀 Workflow type</h3>
+        <p><strong>Accepté</strong> → <strong>En cours</strong> → <strong>Terminé</strong> → <strong>Prêt test</strong> → <strong>Testé</strong> → <strong>Avis donné</strong> → <strong>Paiement en attente</strong> → <strong>Validé</strong>.</p>
+        <div class="highlight">
+            ⚠️ N'oubliez pas : après chaque action, une notification push est envoyée à l'utilisateur.
+        </div>
+        <h3>📞 Support</h3>
+        <p>Email : ipoteivan23@gmail.com</p>
+    </div>
+
+    <!-- Partie droite : Formulaire de connexion -->
+    <div class="cadre login-cadre">
+        <h2>🔐 Accès administrateur</h2>
+        <div id="loginAlert" class="alert"></div>
+        <form id="adminLoginForm">
+            <div class="form-group">
+                <label>Email professionnel</label>
+                <input type="email" id="adminEmail" placeholder="ipoteivan23@gmail.com" autocomplete="email" required>
+            </div>
+            <div class="form-group">
+                <label>Mot de passe Firebase</label>
+                <input type="password" id="adminPassword" placeholder="••••••••" autocomplete="current-password" required>
+            </div>
+            <button type="submit" class="btn-login" id="loginBtn">Se connecter</button>
+        </form>
+    </div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/12.12.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/12.12.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/12.12.1/firebase-database-compat.js"></script>
+
+<script>
+    // Configuration Firebase (identique à votre projet)
+    const firebaseConfig = {
+        apiKey: "AIzaSyDS1tSmzepLUvXf-35Wu0XIrAyFwUim2ac",
+        authDomain: "my-idea-9968a.firebaseapp.com",
+        databaseURL: "https://my-idea-9968a-default-rtdb.firebaseio.com",
+        projectId: "my-idea-9968a",
+        storageBucket: "my-idea-9968a.firebasestorage.app",
+        messagingSenderId: "49662380623",
+        appId: "1:49662380623:web:c77c91d36b8b9db8ef383a"
+    };
+    firebase.initializeApp(firebaseConfig);
+    const auth = firebase.auth();
+
+    // Éléments DOM
+    const emailInput = document.getElementById('adminEmail');
+    const passwordInput = document.getElementById('adminPassword');
+    const loginBtn = document.getElementById('loginBtn');
+    const alertDiv = document.getElementById('loginAlert');
+    const form = document.getElementById('adminLoginForm');
+
+    function showAlert(message, type = 'error') {
+        alertDiv.textContent = message;
+        alertDiv.className = `alert ${type}`;
+        setTimeout(() => {
+            if (alertDiv.style.display === 'block') alertDiv.style.display = 'none';
+        }, 5000);
+    }
+
+    // Pas de redirection automatique si session admin déjà présente
+    auth.onAuthStateChanged((user) => {
+        if (user && user.email === 'ipoteivan23@gmail.com') {
+            console.log("Session admin déjà active. Aucune redirection automatique.");
+            // Optionnel : afficher un message discret en console mais pas de redirection
+        }
+    });
+
+    // Vérification de l'email avant tentative Firebase
+    function checkEmail(email) {
+        if (email !== 'ipoteivan23@gmail.com') {
+            showAlert("Accès réservé. Cet email n'est pas autorisé.", 'error');
+            return false;
+        }
+        return true;
+    }
+
+    // Connexion
+    form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        alertDiv.style.display = 'none';
+        const email = emailInput.value.trim();
+        const password = passwordInput.value;
+
+        if (!checkEmail(email)) return;
+
+        loginBtn.disabled = true;
+        loginBtn.innerHTML = 'Connexion <span class="spinner"></span>';
+
+        try {
+            const userCred = await auth.signInWithEmailAndPassword(email, password);
+            if (userCred.user.email === 'ipoteivan23@gmail.com') {
+                showAlert("Connexion réussie. Redirection...", 'success');
+                setTimeout(() => {
+                    window.location.href = 'index.html';
+                }, 800);
+            } else {
+                // Sécurité : déconnecter si l'email n'est pas admin (ne devrait pas arriver)
+                await auth.signOut();
+                showAlert("Accès refusé.", 'error');
+            }
+        } catch (err) {
+            let msg = "Erreur de connexion";
+            if (err.code === 'auth/user-not-found') msg = "Aucun compte avec cet email";
+            else if (err.code === 'auth/wrong-password') msg = "Mot de passe incorrect";
+            else if (err.code === 'auth/invalid-email') msg = "Email invalide";
+            else msg = err.message;
+            showAlert(msg, 'error');
+        } finally {
+            loginBtn.disabled = false;
+            loginBtn.innerHTML = 'Se connecter';
+        }
+    });
+</script>
+</body>
+</html>
